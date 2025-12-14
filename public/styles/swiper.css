@@ -1,0 +1,10 @@
+.card-item {
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  transform: scale(0.85);
+  opacity: 0.6;
+}
+
+.swiper-slide-active {
+  transform: scale(5.1);
+  opacity: 1;
+}

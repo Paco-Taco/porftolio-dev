@@ -115,16 +115,22 @@ const projects = [
   {
     projects.map(({ image, title, description, tags, github }) => (
       <article class="flex flex-col space-x-0 group md:flex-row md:space-x-8 space-y-2">
-        <div class="w-full md:w-1/2 flex items-center">
-          <div class="relative flex flex-col md:items-center col-span-6 row-span-6 gap-8 transition duration-500 ease-out transform overflow-clip rounded-xl sm:rounded-xl md:hover:shadow-2xl md:hover:bg-gray-600/20">
-            <img
-              src={image}
-              alt={`Screenshot of the ${title} project`}
-              class="object-cover object-top w-full transition duration-500 h-full md:scale-110 md:group-hover:scale-100"
-            />
-          </div>
+        <div class="container swiper">
+          <ul class="card-list swiper-wrapper max-w-[1100px]">
+            {Array.from({ length: 5 }, (_, i) => (
+              <li class="card-item swiper-slide">
+                <img
+                  src="/img/projects/irislw.webp"
+                  alt=""
+                  class="card-image"
+                />
+              </li>
+            ))}
+          </ul>
+          <div class="swiper-pagination" />
+          <div class="swiper-button-prev" />
+          <div class="swiper-button-next" />
         </div>
-
         <div class="w-full md:w-1/2 md:max-w-lg flex flex-col justify-center">
           <h3 class="text-2xl font-bold text-gray-100">{title}</h3>
           <div class="flex flex-wrap mt-2">
@@ -162,3 +168,34 @@ const projects = [
     ))
   }
 </div>
+
+<script>
+  import Swiper from "swiper";
+  import { Navigation, Pagination } from "swiper/modules";
+  import "swiper/css";
+  import "swiper/css/navigation";
+  import "swiper/css/pagination";
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const swiper = new Swiper(".swiper", {
+      loop: true,
+      spaceBetween: 30,
+      
+      modules: [Navigation, Pagination],
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+        dynamicBullets: true,
+      },
+      breakpoints: {
+        0: {
+          slidesPerView: 1,
+        },
+      },
+    });
+  });
+</script>
